@@ -194,20 +194,32 @@ test('o menu de categorias fica em uma linha só', async ({ page }) => {
   expect(new Set(alturas).size).toBe(1);
 });
 
-for (const tela of [{ width: 1280, height: 1080 }, { width: 820, height: 1180 }]) {
+for (const tela of [{ width: 1280, height: 1080 }, { width: 1920, height: 945 }, { width: 820, height: 1180 }]) {
   for (const reducedMotion of ['no-preference', 'reduce'] as const) {
-    test(`o menu destaca a categoria clicada (${tela.width}x${tela.height}, movimento: ${reducedMotion})`, async ({ page }) => {
+    test(`o menu destaca o item clicado (${tela.width}x${tela.height}, movimento: ${reducedMotion})`, async ({ page }) => {
       await page.setViewportSize(tela);
       await page.emulateMedia({ reducedMotion });
       await page.goto('/');
-      // As últimas podem não chegar ao topo, porque a página acaba antes.
-      for (const c of categorias.slice(0, -2)) {
-        const link = page.locator(`[data-nav-link="${c.id}"]`);
-        await link.click();
-        await expect.poll(() => page.locator(`#${c.id}`).evaluate((s) => Math.round(s.getBoundingClientRect().top)), c.id).toBeLessThan(80);
-        await expect(link, c.id).toHaveAttribute('aria-current', 'true');
-        await expect(page.locator('[data-nav-link][aria-current="true"]')).toHaveCount(1);
+      const rolagemParou = () =>
+        page.evaluate(async () => {
+          for (let antes = -1, iguais = 0; iguais < 10; ) {
+            await new Promise(requestAnimationFrame);
+            iguais = scrollY === antes ? iguais + 1 : 0;
+            antes = scrollY;
+          }
+        });
+      const links = page.locator('[data-nav-link]');
+      for (let n = 0; n < (await links.count()); n++) {
+        await links.nth(n).click();
+        await rolagemParou();
+        const id = (await links.nth(n).getAttribute('data-nav-link'))!;
+        await expect(page.locator('[data-nav-link][aria-current="true"]')).toHaveAttribute('data-nav-link', id);
       }
+      // Rolando à mão até o fim, vale o último item.
+      await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+      await page.mouse.move(tela.width / 2, tela.height / 2);
+      await page.mouse.wheel(0, 50_000);
+      await expect(links.last()).toHaveAttribute('aria-current', 'true');
     });
   }
 }

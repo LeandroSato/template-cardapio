@@ -19,10 +19,18 @@ function destacarCategoriaVisivel() {
   // Vale a última seção que já passou logo abaixo do menu, mesmo que ela seja curta e a próxima apareça na tela.
   const LINHA = 160;
   let atual = '';
+  let clicado = '';
   let agendado = false;
   const atualizar = () => {
     agendado = false;
-    const id = [...secoes].filter((s) => s.getBoundingClientRect().top <= LINHA).at(-1)?.id;
+    const topo = (s: HTMLElement) => s.getBoundingClientRect().top;
+    let id = [...secoes].filter((s) => topo(s) <= LINHA).at(-1)?.id;
+    // No fim da página as últimas seções podem não chegar à linha: vale a clicada ou, rolando à mão, a última.
+    const raiz = document.documentElement;
+    if (raiz.scrollHeight - raiz.clientHeight - scrollY < 2) {
+      const restantes = [...secoes].filter((s) => topo(s) > LINHA);
+      id = (restantes.find((s) => s.id === clicado) ?? (id === clicado ? undefined : restantes.at(-1)))?.id ?? id;
+    }
     if (!id || id === atual) return;
     atual = id;
     marcar(id);
@@ -32,6 +40,13 @@ function destacarCategoriaVisivel() {
     agendado = true;
     requestAnimationFrame(atualizar);
   };
+  barra.addEventListener('click', (e) => {
+    clicado = (e.target as HTMLElement).closest<HTMLElement>('[data-nav-link]')?.dataset.navLink ?? '';
+    agendar();
+  });
+  for (const gesto of ['wheel', 'touchmove', 'keydown']) {
+    addEventListener(gesto, () => (clicado = ''), { passive: true });
+  }
   addEventListener('scroll', agendar, { passive: true });
   addEventListener('resize', agendar);
   atualizar();
