@@ -161,3 +161,65 @@ test('abrir a página com a comanda salva não anima o contador', async ({ page 
   const animacoes = await controle.locator('[data-stepper]').evaluate((e) => e.getAnimations().length);
   expect(animacoes).toBe(0);
 });
+
+test('os ids dos itens não se repetem', () => {
+  const ids = categorias.flatMap((c) => c.itens.map((i) => i.id));
+  expect(ids.filter((id, n) => ids.indexOf(id) !== n)).toEqual([]);
+});
+
+// Item sem foto é válido (mostra o desenho de prato); foto preenchida precisa existir e ser quadrada.
+test('as fotos preenchidas carregam, são quadradas e têm pelo menos 400 px', async ({ page }) => {
+  const urls = categorias.flatMap((c) => c.itens.map((i) => i.imagem)).filter(Boolean);
+  await page.goto('/');
+  await expect(page.locator('[data-item] img')).toHaveCount(urls.length);
+  const ruins = await page.evaluate(async (lista) => {
+    const conferidas = await Promise.all(
+      lista.map(async (src) => {
+        const img = new Image();
+        img.src = src;
+        await img.decode().catch(() => {});
+        return { src, largura: img.naturalWidth, altura: img.naturalHeight };
+      }),
+    );
+    return conferidas.filter((f) => f.largura < 400 || f.largura !== f.altura);
+  }, urls);
+  expect(ruins).toEqual([]);
+});
+
+test('o menu de categorias fica em uma linha só', async ({ page }) => {
+  await page.goto('/');
+  const alturas = await page
+    .locator('[data-nav-categorias] a')
+    .evaluateAll((links) => links.map((l) => Math.round(l.getBoundingClientRect().top)));
+  expect(new Set(alturas).size).toBe(1);
+});
+
+for (const tela of [{ width: 1280, height: 1080 }, { width: 1920, height: 945 }, { width: 820, height: 1180 }]) {
+  for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+    test(`o menu destaca o item clicado (${tela.width}x${tela.height}, movimento: ${reducedMotion})`, async ({ page }) => {
+      await page.setViewportSize(tela);
+      await page.emulateMedia({ reducedMotion });
+      await page.goto('/');
+      const rolagemParou = () =>
+        page.evaluate(async () => {
+          for (let antes = -1, iguais = 0; iguais < 10; ) {
+            await new Promise(requestAnimationFrame);
+            iguais = scrollY === antes ? iguais + 1 : 0;
+            antes = scrollY;
+          }
+        });
+      const links = page.locator('[data-nav-link]');
+      for (let n = 0; n < (await links.count()); n++) {
+        await links.nth(n).click();
+        await rolagemParou();
+        const id = (await links.nth(n).getAttribute('data-nav-link'))!;
+        await expect(page.locator('[data-nav-link][aria-current="true"]')).toHaveAttribute('data-nav-link', id);
+      }
+      // Rolando à mão até o fim, vale o último item.
+      await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+      await page.mouse.move(tela.width / 2, tela.height / 2);
+      await page.mouse.wheel(0, 50_000);
+      await expect(links.last()).toHaveAttribute('aria-current', 'true');
+    });
+  }
+}

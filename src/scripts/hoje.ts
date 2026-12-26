@@ -91,7 +91,7 @@ function pratoDoDia(dia: Dia) {
     set('[data-prato-hoje-preco]', formatarPreco(proximo.preco));
     botao?.remove();
     if (aviso) {
-      aviso.textContent = 'Hoje não tem prato do dia. Porções, bebidas e sobremesas seguem no cardápio abaixo.';
+      aviso.textContent = 'Hoje não tem prato do dia. Os outros pratos seguem no cardápio abaixo.';
       aviso.classList.remove('hidden');
     }
     return;
