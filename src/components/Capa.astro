@@ -11,15 +11,15 @@ const padrao = pratosDoDia[0];
 ---
 
 <header class="bg-parede text-papel">
-  <div class="conteiner flex items-center gap-3 pt-5 pb-2 lg:pt-7">
+  <div class="conteiner flex flex-wrap items-center gap-x-3 gap-y-2 pt-5 pb-2 sm:flex-nowrap lg:pt-7">
     <img src={r.logo} alt="" width="56" height="56" class="size-11 shrink-0 rounded-full bg-papel lg:size-14" />
-    <div class="min-w-0">
+    <div class="min-w-0 flex-1 basis-[calc(100%-3.5rem)] sm:basis-0">
       <h1 class="font-letreiro text-xl leading-tight lg:text-3xl">{r.nome}</h1>
       <p class="text-sm opacity-85 lg:text-base">{r.tipoComida} · {e.bairro}</p>
     </div>
     <!-- O script hoje.ts escreve o texto em [data-status-aberto] e tira o "hidden" dele; a pílula aparece junto. -->
     <p
-      class="ml-auto hidden shrink-0 items-center gap-2 rounded-full border border-papel/40 bg-papel/10 px-3 py-1.5 text-sm font-bold has-[[data-status-aberto]:not(.hidden)]:flex"
+      class="ml-14 hidden shrink-0 sm:ml-auto items-center gap-2 rounded-full border border-papel/40 bg-papel/10 px-3 py-1.5 text-sm font-bold has-[[data-status-aberto]:not(.hidden)]:flex"
     >
       <Icone nome="relogio" class="size-4" />
       <span data-status-aberto class="hidden"></span>
