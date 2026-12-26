@@ -1,13 +1,13 @@
 # Origem das fotos do cardápio de exemplo
 
-Todas vêm do [Pexels](https://www.pexels.com/license/), com uso comercial e edição liberados, sem crédito obrigatório. O fundo foi trocado pelo mesmo tom creme e cada foto foi recortada no mesmo tamanho. A lata de refrigerante foi recolorida.
+Todas vêm do [Pexels](https://www.pexels.com/license/), com uso comercial e edição liberados, sem crédito obrigatório. O fundo foi trocado pelo mesmo tom creme e cada foto foi recortada no mesmo tamanho. A lata de refrigerante foi recolorida, e o logo no prato dos brigadeiros foi apagado.
 
 São fotos ilustrativas: no site de um cliente, troque pelas fotos dos pratos dele.
 
 | Foto | Original |
 |---|---|
-| `virado-a-paulista.webp` | https://www.pexels.com/photo/37120570/ |
-| `bife-a-role.webp` | https://www.pexels.com/photo/2739250/ |
+| `picadinho.webp` | https://www.pexels.com/photo/34130182/ |
+| `carne-de-panela.webp` | https://www.pexels.com/photo/20271268/ |
 | `feijoada.webp` | https://www.pexels.com/photo/9494742/ |
 | `macarronada-frango.webp` | https://www.pexels.com/photo/40798215/ |
 | `file-merluza.webp` | https://www.pexels.com/photo/36863867/ |

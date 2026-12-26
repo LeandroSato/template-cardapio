@@ -4,7 +4,7 @@
     "nome": "Sabor da Vila",
     "tipoComida": "Comida caseira brasileira",
     "tagline": "Prato feito, porção e sobremesa de casa, no coração da Saúde.",
-    "descricao": "Restaurante de comida caseira na Saúde, Zona Sul de São Paulo. Prato do dia de segunda a sábado, pratos da casa, massas, saladas, lanches, porções e sobremesas. Peça pelo WhatsApp ou retire no balcão.",
+    "descricao": "Comida caseira na Saúde, Zona Sul de São Paulo. Prato do dia, massas, saladas, lanches e porções. Peça pelo WhatsApp ou retire no balcão.",
     "logo": "/logo.svg",
     "imagemOG": "/og.png",
     "url": "https://sabor-da-vila.pages.dev",
@@ -49,11 +49,11 @@
       "nome": "Pratos do dia",
       "descricao": "Um prato diferente a cada dia da semana.",
       "itens": [
-        { "id": "virado-a-paulista", "nome": "Virado à paulista", "descricao": "Arroz com feijão, linguiça, couve refogada e ovo frito.", "preco": 34.9, "dias": ["seg"], "imagem": "/fotos/virado-a-paulista.webp" },
-        { "id": "bife-a-role", "nome": "Bife à rolê com purê", "descricao": "Bife enrolado com legumes, no molho da carne, com purê de batata.", "preco": 36.9, "dias": ["ter"], "imagem": "/fotos/bife-a-role.webp" },
-        { "id": "feijoada", "nome": "Feijoada completa", "descricao": "Feijão preto com carnes, couve, farofa, laranja e torresmo.", "preco": 39.9, "dias": ["qua", "sab"], "imagem": "/fotos/feijoada.webp" },
+        { "id": "picadinho", "nome": "Picadinho completo", "descricao": "Carne em tiras, arroz, feijão, ovo frito, couve refogada e batata frita.", "preco": 34.9, "dias": ["seg"], "imagem": "/fotos/picadinho.webp" },
+        { "id": "carne-de-panela", "nome": "Carne de panela com purê", "descricao": "Cozida devagar até ficar macia, no próprio molho, com purê de batata.", "preco": 36.9, "dias": ["ter"], "imagem": "/fotos/carne-de-panela.webp" },
+        { "id": "feijoada", "nome": "Feijoada completa", "descricao": "Arroz, linguiça, couve, farofa, laranja e torresmo. O feijão com as carnes vai à parte.", "preco": 39.9, "dias": ["qua", "sab"], "imagem": "/fotos/feijoada.webp" },
         { "id": "macarronada-frango", "nome": "Macarronada com frango assado", "descricao": "Espaguete na manteiga com filé de frango assado e temperado.", "preco": 32.9, "dias": ["qui"], "imagem": "/fotos/macarronada-frango.webp" },
-        { "id": "file-merluza", "nome": "Filé de merluza à dorê", "descricao": "Peixe empanado, com batata frita, ervilha e molho tártaro.", "preco": 37.9, "dias": ["sex"], "imagem": "/fotos/file-merluza.webp" }
+        { "id": "file-merluza", "nome": "Filé de merluza empanado", "descricao": "Com batata frita, ervilha e molho tártaro.", "preco": 37.9, "dias": ["sex"], "imagem": "/fotos/file-merluza.webp" }
       ]
     },
     {
@@ -65,7 +65,7 @@
         { "id": "parmegiana", "nome": "Filé à parmegiana", "descricao": "Filé empanado, coberto com queijo derretido, tomate e manjericão.", "preco": 42.9, "imagem": "/fotos/parmegiana.webp" },
         { "id": "contrafile", "nome": "Contrafilé com fritas", "descricao": "Contrafilé grelhado, batata frita e salada.", "preco": 44.9, "imagem": "/fotos/contrafile.webp" },
         { "id": "salmao", "nome": "Salmão grelhado", "descricao": "Com legumes grelhados e laranja.", "preco": 54.9, "imagem": "/fotos/salmao.webp" },
-        { "id": "moqueca", "nome": "Moqueca baiana", "descricao": "Peixe no leite de coco e azeite de dendê, na panela de barro.", "preco": 49.9, "imagem": "/fotos/moqueca.webp" }
+        { "id": "moqueca", "nome": "Moqueca de camarão", "descricao": "Camarão no leite de coco e azeite de dendê, na panela de barro.", "preco": 49.9, "imagem": "/fotos/moqueca.webp" }
       ]
     },
     {
@@ -103,7 +103,7 @@
       "nome": "Porções",
       "descricao": "Para dividir na mesa.",
       "itens": [
-        { "id": "mandioca-frita", "nome": "Mandioca frita", "descricao": "500 g, sequinha, com maionese da casa.", "preco": 26.9, "imagem": "/fotos/mandioca-frita.webp" },
+        { "id": "mandioca-frita", "nome": "Mandioca frita", "descricao": "500 g, sequinha e crocante.", "preco": 26.9, "imagem": "/fotos/mandioca-frita.webp" },
         { "id": "torresmo", "nome": "Torresmo", "descricao": "400 g, em cubos crocantes, com limão.", "preco": 32.9, "imagem": "/fotos/torresmo.webp" },
         { "id": "calabresa", "nome": "Calabresa acebolada", "descricao": "500 g, em rodelas, com bastante cebola.", "preco": 34.9, "imagem": "/fotos/calabresa.webp" },
         { "id": "pasteis-carne", "nome": "Pastéis de carne", "descricao": "2 unidades grandes, massa fininha, carne moída temperada.", "preco": 24.9, "imagem": "/fotos/pasteis-carne.webp" },
@@ -123,7 +123,7 @@
         { "id": "refri-2l", "nome": "Refrigerante 2 L", "descricao": "Para a família toda.", "preco": 15.9, "imagem": "/fotos/refri-2l.webp" },
         { "id": "agua", "nome": "Água mineral", "descricao": "500 ml, com ou sem gás.", "preco": 4.5, "imagem": "/fotos/agua.webp" },
         { "id": "cerveja-600", "nome": "Cerveja 600 ml", "descricao": "Garrafa gelada. Venda proibida para menores de 18 anos.", "preco": 16.9, "imagem": "/fotos/cerveja-600.webp" },
-        { "id": "caipirinha", "nome": "Caipirinha de limão", "descricao": "Copo de 300 ml. Venda proibida para menores de 18 anos.", "preco": 19.9, "imagem": "/fotos/caipirinha.webp" }
+        { "id": "caipirinha", "nome": "Caipirinha de limão", "descricao": "Copo de 300 ml, com hortelã. Venda proibida para menores de 18 anos.", "preco": 19.9, "imagem": "/fotos/caipirinha.webp" }
       ]
     },
     {
