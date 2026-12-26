@@ -1,7 +1,7 @@
 import { cardapio, formatarPreco, type Dia, type Item } from '../lib/cardapio';
 import { linkWhatsApp, montarMensagem, totalPedido, type LinhaPedido } from '../lib/whatsapp';
 import { disponivelHoje } from './hoje';
-import { pulsar } from './toque';
+import { pulsar, surgir } from './toque';
 
 const CHAVE = `comanda:${cardapio.restaurante.slug}`;
 const itens = new Map<string, Item>(cardapio.categorias.flatMap((c) => c.itens).map((i) => [i.id, i]));
@@ -55,10 +55,13 @@ function desenhar() {
   // Controles de cada prato no cardápio
   document.querySelectorAll<HTMLElement>('[data-controle]').forEach((el) => {
     const qtd = comanda.get(el.dataset.controle!) ?? 0;
-    el.querySelector('[data-botao-adicionar]')?.classList.toggle('hidden', qtd > 0);
+    const adicionar = el.querySelector('[data-botao-adicionar]');
     const stepper = el.querySelector<HTMLElement>('[data-stepper]');
+    const trocou = jaIniciou && adicionar?.classList.contains('hidden') !== qtd > 0;
+    adicionar?.classList.toggle('hidden', qtd > 0);
     stepper?.classList.toggle('hidden', qtd === 0);
     stepper?.classList.toggle('flex', qtd > 0);
+    if (trocou) surgir(qtd > 0 ? stepper : adicionar);
     const num = el.querySelector('[data-qtd]');
     if (num && num.textContent !== String(qtd)) {
       num.textContent = String(qtd);
@@ -93,23 +96,33 @@ function desenhar() {
   const lista = document.querySelector<HTMLElement>('[data-comanda-lista]');
   const modelo = document.querySelector<HTMLTemplateElement>('[data-modelo-linha]');
   if (lista && modelo) {
-    lista.replaceChildren(
-      ...[...comanda].map(([id, qtd]) => {
-        const item = itens.get(id)!;
-        const li = modelo.content.firstElementChild!.cloneNode(true) as HTMLElement;
+    // Atualiza as linhas no lugar: recriá-las descartaria o botão tocado no meio da animação.
+    const linhasNaTela = new Map([...lista.querySelectorAll<HTMLElement>('[data-linha]')].map((li) => [li.dataset.linha!, li]));
+    for (const [id, li] of linhasNaTela) if (!comanda.has(id)) li.remove();
+    for (const [id, qtd] of comanda) {
+      const item = itens.get(id)!;
+      let li = linhasNaTela.get(id);
+      if (!li) {
+        li = modelo.content.firstElementChild!.cloneNode(true) as HTMLElement;
+        li.dataset.linha = id;
         li.querySelector('[data-linha-nome]')!.textContent = item.nome;
-        li.querySelector('[data-linha-subtotal]')!.textContent =
-          `${qtd} × ${formatarPreco(item.preco)} = ${formatarPreco(item.preco * qtd)}`;
-        li.querySelector('[data-linha-qtd]')!.textContent = String(qtd);
         const menos = li.querySelector<HTMLButtonElement>('[data-linha-menos]')!;
         const mais = li.querySelector<HTMLButtonElement>('[data-linha-mais]')!;
         menos.dataset.remover = id;
         mais.dataset.adicionar = id;
         menos.setAttribute('aria-label', `Tirar um ${item.nome}`);
         mais.setAttribute('aria-label', `Mais um ${item.nome}`);
-        return li;
-      }),
-    );
+        lista.append(li);
+      }
+      li.querySelector('[data-linha-subtotal]')!.textContent =
+        `${qtd} × ${formatarPreco(item.preco)} = ${formatarPreco(item.preco * qtd)}`;
+      const num = li.querySelector('[data-linha-qtd]')!;
+      if (num.textContent !== String(qtd)) {
+        const mudou = !!num.textContent?.trim();
+        num.textContent = String(qtd);
+        if (mudou) pulsar(num);
+      }
+    }
   }
   const vazia = qtdTotal === 0;
   document.querySelector<HTMLElement>('[data-comanda-vazia]')!.hidden = !vazia;
@@ -117,7 +130,10 @@ function desenhar() {
   document.querySelector<HTMLElement>('[data-limpar-comanda]')!.hidden = vazia;
   document.querySelector<HTMLButtonElement>('[data-comanda-enviar]')!.disabled = vazia;
   const totalEl = document.querySelector('[data-comanda-total]');
-  if (totalEl) totalEl.textContent = total;
+  if (totalEl && totalEl.textContent !== total) {
+    if (jaIniciou) pulsar(totalEl);
+    totalEl.textContent = total;
+  }
 }
 
 /**

@@ -138,3 +138,26 @@ test('no celular o nome do restaurante e o preço não se apertam', async ({ pag
   const preco = (await item.locator('h3 ~ p').boundingBox())!;
   expect(preco.y, 'preço abaixo do nome').toBeGreaterThanOrEqual(nome.y + nome.height - 1);
 });
+
+test('os botões + e − da comanda animam ao toque e continuam na tela', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('[data-item]:not([data-dias]) [data-botao-adicionar]').first().click();
+  await page.locator('[data-abrir-comanda]:visible').first().click();
+  for (const seletor of ['[data-linha-mais]', '[data-linha-menos]']) {
+    const resultado = await page.evaluate((s) => {
+      const botao = document.querySelector<HTMLElement>(s)!;
+      botao.click();
+      return { naTela: botao.isConnected, animacoes: botao.getAnimations().filter((a) => a.id === 'toque').length };
+    }, seletor);
+    expect(resultado, seletor).toEqual({ naTela: true, animacoes: 1 });
+  }
+});
+
+test('abrir a página com a comanda salva não anima o contador', async ({ page }) => {
+  await page.goto('/');
+  const controle = page.locator('[data-item]:not([data-dias]) [data-controle]').first();
+  await controle.locator('[data-botao-adicionar]').click();
+  await page.reload();
+  const animacoes = await controle.locator('[data-stepper]').evaluate((e) => e.getAnimations().length);
+  expect(animacoes).toBe(0);
+});

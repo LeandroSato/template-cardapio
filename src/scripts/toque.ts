@@ -10,8 +10,14 @@ export function pulsar(el: Element | null) {
   el.animate([{ scale: 1 }, { scale: 1.18 }, { scale: 1 }], { duration: 260, easing: 'ease-out' });
 }
 
+/** Entrada de um controle que acabou de aparecer no lugar de outro. */
+export function surgir(el: Element | null | undefined) {
+  if (!el || semMovimento.matches) return;
+  el.animate([{ opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1 }], { duration: 200, easing: 'ease-out' });
+}
+
 export function iniciarToque() {
-  // Na captura: roda antes de o carrinho esconder ou trocar o botão.
+  // Um botão que some no mesmo toque (ex.: "Adicionar") não mostra isto; quem entra no lugar usa surgir().
   document.addEventListener(
     'click',
     (ev) => {
