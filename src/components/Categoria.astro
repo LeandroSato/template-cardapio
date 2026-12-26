@@ -25,14 +25,14 @@ const { categoria: c } = Astro.props;
           <img
             src={item.imagem}
             alt={item.nome}
-            width="96"
-            height="96"
+            width="400"
+            height="400"
             loading="lazy"
             decoding="async"
-            class="size-16 shrink-0 rounded-lg object-cover md:size-20 lg:size-24"
+            class="size-24 shrink-0 rounded-lg object-cover lg:size-32"
           />
         ) : (
-          <div class="prato-vazio size-16 shrink-0 rounded-lg md:size-20 lg:size-24" aria-hidden="true"></div>
+          <div class="prato-vazio size-24 shrink-0 rounded-lg lg:size-32" aria-hidden="true"></div>
         )}
 
         <div class="flex min-w-0 flex-1 flex-col">

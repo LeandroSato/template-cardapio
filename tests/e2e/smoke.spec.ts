@@ -161,3 +161,33 @@ test('abrir a página com a comanda salva não anima o contador', async ({ page 
   const animacoes = await controle.locator('[data-stepper]').evaluate((e) => e.getAnimations().length);
   expect(animacoes).toBe(0);
 });
+
+test('todo item do cardápio tem foto própria, quadrada e com pelo menos 400 px', async ({ page }) => {
+  const itens = categorias.flatMap((c) => c.itens);
+  expect(new Set(itens.map((i) => i.id)).size, 'ids repetidos').toBe(itens.length);
+  expect(new Set(itens.map((i) => i.imagem)).size, 'fotos repetidas').toBe(itens.length);
+
+  await page.goto('/');
+  const fotos = await page.evaluate(
+    (urls) =>
+      Promise.all(
+        urls.map(async (src) => {
+          const img = new Image();
+          img.src = src || 'sem-foto';
+          await img.decode().catch(() => {});
+          return { src, ok: img.naturalWidth >= 400 && img.naturalWidth === img.naturalHeight };
+        }),
+      ),
+    itens.map((i) => i.imagem),
+  );
+  expect(fotos.filter((f) => !f.ok)).toEqual([]);
+  await expect(page.locator('[data-item] img')).toHaveCount(itens.length);
+});
+
+test('o menu de categorias fica em uma linha só', async ({ page }) => {
+  await page.goto('/');
+  const alturas = await page
+    .locator('[data-nav-categorias] a')
+    .evaluateAll((links) => links.map((l) => Math.round(l.getBoundingClientRect().top)));
+  expect(new Set(alturas).size).toBe(1);
+});

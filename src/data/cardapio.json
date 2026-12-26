@@ -4,11 +4,11 @@
     "nome": "Sabor da Vila",
     "tipoComida": "Comida caseira brasileira",
     "tagline": "Prato feito, porção e sobremesa de casa, no coração da Saúde.",
-    "descricao": "Restaurante de comida caseira na Saúde, Zona Sul de São Paulo. Prato do dia de segunda a sábado, porções, sucos e sobremesas. Peça pelo WhatsApp ou retire no balcão.",
+    "descricao": "Restaurante de comida caseira na Saúde, Zona Sul de São Paulo. Prato do dia de segunda a sábado, pratos da casa, massas, saladas, lanches, porções e sobremesas. Peça pelo WhatsApp ou retire no balcão.",
     "logo": "/logo.svg",
     "imagemOG": "/og.png",
     "url": "https://sabor-da-vila.pages.dev",
-    "faixaPreco": "R$ 5 a R$ 45"
+    "faixaPreco": "R$ 5 a R$ 55"
   },
   "marca": {
     "primaria": "#1F4A3A",
@@ -47,13 +47,55 @@
     {
       "id": "pratos-do-dia",
       "nome": "Pratos do dia",
-      "descricao": "Um prato por dia, servido com arroz, feijão e salada.",
+      "descricao": "Um prato diferente a cada dia da semana.",
       "itens": [
-        { "id": "virado-a-paulista", "nome": "Virado à paulista", "descricao": "Tutu de feijão, bisteca, couve refogada, ovo frito, banana à milanesa e torresmo.", "preco": 34.9, "dias": ["seg"], "imagem": "" },
-        { "id": "bife-a-role", "nome": "Bife à rolê com purê", "descricao": "Bife recheado com bacon, cenoura e cebola, no molho de tomate, com purê de batata.", "preco": 36.9, "dias": ["ter"], "imagem": "" },
-        { "id": "feijoada", "nome": "Feijoada completa", "descricao": "Feijão preto com carnes, couve, farofa, laranja e torresmo.", "preco": 39.9, "dias": ["qua", "sab"], "imagem": "" },
-        { "id": "macarronada-frango", "nome": "Macarronada com frango assado", "descricao": "Espaguete ao sugo com coxa e sobrecoxa assadas.", "preco": 32.9, "dias": ["qui"], "imagem": "" },
-        { "id": "file-merluza", "nome": "Filé de merluza à dorê", "descricao": "Peixe empanado no ovo, com arroz, purê e salada de alface e tomate.", "preco": 37.9, "dias": ["sex"], "imagem": "" }
+        { "id": "virado-a-paulista", "nome": "Virado à paulista", "descricao": "Arroz com feijão, linguiça, couve refogada e ovo frito.", "preco": 34.9, "dias": ["seg"], "imagem": "/fotos/virado-a-paulista.webp" },
+        { "id": "bife-a-role", "nome": "Bife à rolê com purê", "descricao": "Bife enrolado com legumes, no molho da carne, com purê de batata.", "preco": 36.9, "dias": ["ter"], "imagem": "/fotos/bife-a-role.webp" },
+        { "id": "feijoada", "nome": "Feijoada completa", "descricao": "Feijão preto com carnes, couve, farofa, laranja e torresmo.", "preco": 39.9, "dias": ["qua", "sab"], "imagem": "/fotos/feijoada.webp" },
+        { "id": "macarronada-frango", "nome": "Macarronada com frango assado", "descricao": "Espaguete na manteiga com filé de frango assado e temperado.", "preco": 32.9, "dias": ["qui"], "imagem": "/fotos/macarronada-frango.webp" },
+        { "id": "file-merluza", "nome": "Filé de merluza à dorê", "descricao": "Peixe empanado, com batata frita, ervilha e molho tártaro.", "preco": 37.9, "dias": ["sex"], "imagem": "/fotos/file-merluza.webp" }
+      ]
+    },
+    {
+      "id": "pratos-da-casa",
+      "nome": "Pratos da casa",
+      "descricao": "Servidos todos os dias.",
+      "itens": [
+        { "id": "strogonoff", "nome": "Strogonoff de frango", "descricao": "Frango em cubos no molho cremoso, com arroz e batata frita.", "preco": 36.9, "imagem": "/fotos/strogonoff.webp" },
+        { "id": "parmegiana", "nome": "Filé à parmegiana", "descricao": "Filé empanado, coberto com queijo derretido, tomate e manjericão.", "preco": 42.9, "imagem": "/fotos/parmegiana.webp" },
+        { "id": "contrafile", "nome": "Contrafilé com fritas", "descricao": "Contrafilé grelhado, batata frita e salada.", "preco": 44.9, "imagem": "/fotos/contrafile.webp" },
+        { "id": "salmao", "nome": "Salmão grelhado", "descricao": "Com legumes grelhados e laranja.", "preco": 54.9, "imagem": "/fotos/salmao.webp" },
+        { "id": "moqueca", "nome": "Moqueca baiana", "descricao": "Peixe no leite de coco e azeite de dendê, na panela de barro.", "preco": 49.9, "imagem": "/fotos/moqueca.webp" }
+      ]
+    },
+    {
+      "id": "massas",
+      "nome": "Massas",
+      "descricao": "Massas e risotos feitos na hora.",
+      "itens": [
+        { "id": "espaguete", "nome": "Espaguete ao sugo", "descricao": "Molho de tomate da casa e manjericão fresco.", "preco": 29.9, "imagem": "/fotos/espaguete.webp" },
+        { "id": "lasanha", "nome": "Lasanha à bolonhesa", "descricao": "Carne moída, molho de tomate e queijo gratinado.", "preco": 34.9, "imagem": "/fotos/lasanha.webp" },
+        { "id": "nhoque", "nome": "Nhoque ao molho rosé", "descricao": "Nhoque de batata dourado, com queijo cremoso e ervas.", "preco": 33.9, "imagem": "/fotos/nhoque.webp" },
+        { "id": "risoto-camarao", "nome": "Risoto de camarão", "descricao": "Arroz cremoso, camarão e tomate-cereja.", "preco": 52.9, "imagem": "/fotos/risoto-camarao.webp" }
+      ]
+    },
+    {
+      "id": "saladas",
+      "nome": "Saladas",
+      "descricao": "Saladas e sopas, para comer leve.",
+      "itens": [
+        { "id": "caesar", "nome": "Salada caesar com camarão", "descricao": "Alface, camarão, croutons, tomate-cereja e queijo ralado.", "preco": 38.9, "imagem": "/fotos/caesar.webp" },
+        { "id": "caprese", "nome": "Salada caprese", "descricao": "Tomate, muçarela e manjericão, com azeite.", "preco": 27.9, "imagem": "/fotos/caprese.webp" },
+        { "id": "creme-abobora", "nome": "Creme de abóbora", "descricao": "Tigela de 400 ml, com sementes tostadas.", "preco": 24.9, "imagem": "/fotos/creme-abobora.webp" }
+      ]
+    },
+    {
+      "id": "lanches",
+      "nome": "Lanches",
+      "descricao": "Acompanham batata frita e salada.",
+      "itens": [
+        { "id": "hamburguer", "nome": "Hambúrguer da casa", "descricao": "Pão com gergelim, hambúrguer bovino e ketchup.", "preco": 34.9, "imagem": "/fotos/hamburguer.webp" },
+        { "id": "sanduiche", "nome": "Club sandwich", "descricao": "Pão tostado em camadas, com queijo, tomate e alface.", "preco": 31.9, "imagem": "/fotos/sanduiche.webp" }
       ]
     },
     {
@@ -61,10 +103,13 @@
       "nome": "Porções",
       "descricao": "Para dividir na mesa.",
       "itens": [
-        { "id": "mandioca-frita", "nome": "Mandioca frita", "descricao": "500 g, sequinha, com sal grosso.", "preco": 26.9, "imagem": "" },
-        { "id": "torresmo", "nome": "Torresmo de rolo", "descricao": "400 g, pururuca, com limão.", "preco": 32.9, "imagem": "" },
-        { "id": "calabresa", "nome": "Calabresa acebolada", "descricao": "500 g, na chapa, com pão francês.", "preco": 34.9, "imagem": "" },
-        { "id": "pasteis-carne", "nome": "Pastéis de carne", "descricao": "6 unidades, massa fininha, carne moída temperada.", "preco": 28.9, "imagem": "" }
+        { "id": "mandioca-frita", "nome": "Mandioca frita", "descricao": "500 g, sequinha, com maionese da casa.", "preco": 26.9, "imagem": "/fotos/mandioca-frita.webp" },
+        { "id": "torresmo", "nome": "Torresmo", "descricao": "400 g, em cubos crocantes, com limão.", "preco": 32.9, "imagem": "/fotos/torresmo.webp" },
+        { "id": "calabresa", "nome": "Calabresa acebolada", "descricao": "500 g, em rodelas, com bastante cebola.", "preco": 34.9, "imagem": "/fotos/calabresa.webp" },
+        { "id": "pasteis-carne", "nome": "Pastéis de carne", "descricao": "2 unidades grandes, massa fininha, carne moída temperada.", "preco": 24.9, "imagem": "/fotos/pasteis-carne.webp" },
+        { "id": "coxinha", "nome": "Coxinha de frango", "descricao": "8 unidades, massa de batata e frango desfiado.", "preco": 29.9, "imagem": "/fotos/coxinha.webp" },
+        { "id": "batata-frita", "nome": "Batata frita", "descricao": "400 g, com queijo ralado e ervas.", "preco": 25.9, "imagem": "/fotos/batata-frita.webp" },
+        { "id": "pao-de-queijo", "nome": "Pão de queijo", "descricao": "6 unidades, assado na hora.", "preco": 18.9, "imagem": "/fotos/pao-de-queijo.webp" }
       ]
     },
     {
@@ -72,11 +117,13 @@
       "nome": "Bebidas",
       "descricao": "",
       "itens": [
-        { "id": "suco-laranja", "nome": "Suco de laranja natural", "descricao": "Copo de 400 ml, espremido na hora.", "preco": 10.9, "imagem": "" },
-        { "id": "refri-lata", "nome": "Refrigerante lata", "descricao": "350 ml. Pergunte os sabores.", "preco": 6.9, "imagem": "" },
-        { "id": "refri-2l", "nome": "Refrigerante 2 L", "descricao": "Para a família toda.", "preco": 15.9, "imagem": "" },
-        { "id": "agua", "nome": "Água mineral", "descricao": "500 ml, com ou sem gás.", "preco": 4.5, "imagem": "" },
-        { "id": "cerveja-600", "nome": "Cerveja 600 ml", "descricao": "Garrafa gelada. Venda proibida para menores de 18 anos.", "preco": 16.9, "imagem": "" }
+        { "id": "suco-laranja", "nome": "Suco de laranja natural", "descricao": "Copo de 400 ml, espremido na hora.", "preco": 10.9, "imagem": "/fotos/suco-laranja.webp" },
+        { "id": "suco-verde", "nome": "Suco verde", "descricao": "Copo de 400 ml, com couve, limão e maçã.", "preco": 12.9, "imagem": "/fotos/suco-verde.webp" },
+        { "id": "refri-lata", "nome": "Refrigerante lata", "descricao": "350 ml. Pergunte os sabores.", "preco": 6.9, "imagem": "/fotos/refri-lata.webp" },
+        { "id": "refri-2l", "nome": "Refrigerante 2 L", "descricao": "Para a família toda.", "preco": 15.9, "imagem": "/fotos/refri-2l.webp" },
+        { "id": "agua", "nome": "Água mineral", "descricao": "500 ml, com ou sem gás.", "preco": 4.5, "imagem": "/fotos/agua.webp" },
+        { "id": "cerveja-600", "nome": "Cerveja 600 ml", "descricao": "Garrafa gelada. Venda proibida para menores de 18 anos.", "preco": 16.9, "imagem": "/fotos/cerveja-600.webp" },
+        { "id": "caipirinha", "nome": "Caipirinha de limão", "descricao": "Copo de 300 ml. Venda proibida para menores de 18 anos.", "preco": 19.9, "imagem": "/fotos/caipirinha.webp" }
       ]
     },
     {
@@ -84,9 +131,12 @@
       "nome": "Sobremesas",
       "descricao": "Feitas aqui, todo dia.",
       "itens": [
-        { "id": "pudim", "nome": "Pudim de leite", "descricao": "Fatia generosa, calda de caramelo.", "preco": 12.9, "imagem": "" },
-        { "id": "mousse-maracuja", "nome": "Mousse de maracujá", "descricao": "Pote de 150 ml.", "preco": 10.9, "imagem": "" },
-        { "id": "doce-abobora", "nome": "Doce de abóbora com coco", "descricao": "Receita de família, em pedaços.", "preco": 9.9, "imagem": "" }
+        { "id": "pudim", "nome": "Pudim de leite", "descricao": "Individual, com calda de caramelo.", "preco": 12.9, "imagem": "/fotos/pudim.webp" },
+        { "id": "mousse-maracuja", "nome": "Mousse de maracujá", "descricao": "Pote de 150 ml, com calda da fruta e chantili.", "preco": 10.9, "imagem": "/fotos/mousse-maracuja.webp" },
+        { "id": "doce-abobora", "nome": "Doce de abóbora com creme", "descricao": "Em fatias, com creme.", "preco": 9.9, "imagem": "/fotos/doce-abobora.webp" },
+        { "id": "brigadeiros", "nome": "Brigadeiros", "descricao": "5 unidades, sabores sortidos.", "preco": 16.9, "imagem": "/fotos/brigadeiros.webp" },
+        { "id": "brownie", "nome": "Brownie com sorvete", "descricao": "Servido quente, com sorvete de creme e calda de chocolate.", "preco": 21.9, "imagem": "/fotos/brownie.webp" },
+        { "id": "acai", "nome": "Açaí na tigela", "descricao": "400 ml, com granola e frutas vermelhas.", "preco": 24.9, "imagem": "/fotos/acai.webp" }
       ]
     }
   ]

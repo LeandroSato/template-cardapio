@@ -47,7 +47,7 @@ Todo o conteúdo fica em **`src/data/cardapio.json`**:
 
 Depois de editar o JSON:
 1. Troque `public/logo.svg` e `public/favicon.svg` pelos do cliente.
-2. Coloque as fotos em `public/fotos/` (em WebP, quadradas, com uns 400 px) e preencha `"imagem": "/fotos/arquivo.webp"`. Sem foto, aparece o desenho de prato.
+2. Coloque as fotos em `public/fotos/` (em WebP, quadradas, com uns 400 px) e preencha `"imagem": "/fotos/arquivo.webp"`. Sem foto, aparece o desenho de prato. As fotos que já estão lá são só do exemplo (origem em `docs/fotos.md`): apague e use as do cliente.
 3. Rode `npm run og` para gerar a imagem de compartilhamento (`public/og.png`).
 4. Confira com o **Checklist - QA** do vault.
 
