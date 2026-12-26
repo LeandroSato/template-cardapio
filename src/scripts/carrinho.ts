@@ -1,6 +1,7 @@
 import { cardapio, formatarPreco, type Dia, type Item } from '../lib/cardapio';
 import { linkWhatsApp, montarMensagem, totalPedido, type LinhaPedido } from '../lib/whatsapp';
 import { disponivelHoje } from './hoje';
+import { pulsar } from './toque';
 
 const CHAVE = `comanda:${cardapio.restaurante.slug}`;
 const itens = new Map<string, Item>(cardapio.categorias.flatMap((c) => c.itens).map((i) => [i.id, i]));
@@ -59,7 +60,10 @@ function desenhar() {
     stepper?.classList.toggle('hidden', qtd === 0);
     stepper?.classList.toggle('flex', qtd > 0);
     const num = el.querySelector('[data-qtd]');
-    if (num) num.textContent = String(qtd);
+    if (num && num.textContent !== String(qtd)) {
+      num.textContent = String(qtd);
+      if (jaIniciou) pulsar(num);
+    }
   });
 
   // Botão do prato do dia na capa
@@ -78,6 +82,7 @@ function desenhar() {
   if (barraTexto) barraTexto.textContent = qtdTotal > 0 ? `Ver comanda · ${pluralItens(qtdTotal)}` : 'Pedir no WhatsApp';
   if (barraTotal) {
     barraTotal.hidden = qtdTotal === 0;
+    if (jaIniciou && barraTotal.textContent !== total) pulsar(barraTotal);
     barraTotal.textContent = total;
   }
   // Leitor de tela: avisa a mudança da comanda (não no primeiro desenho, para não falar ao abrir a página).

@@ -33,6 +33,11 @@
   body {
     @apply bg-papel text-tinta font-corpo antialiased;
   }
+  /* Toque no celular: sem o retângulo cinza do navegador (há animação própria) e sem atraso de zoom. */
+  button, a {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
   button:not(:disabled) {
     cursor: pointer;
   }
@@ -57,7 +62,22 @@
   }
 }
 
+/* Entrada do contador (no lugar do "Adicionar") e da comanda. Reduzir movimento zera a duração (acima). */
+@keyframes surgir {
+  from { opacity: 0; scale: 0.8; }
+}
+@keyframes subir {
+  from { opacity: 0; translate: 0 40%; }
+}
+
 @layer components {
+  [data-stepper].flex {
+    animation: surgir 200ms ease-out;
+  }
+  [data-comanda][open] > div {
+    animation: subir 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
   /* Contêiner único do site: coluna confortável no celular, 72rem no desktop. */
   .conteiner {
     @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
